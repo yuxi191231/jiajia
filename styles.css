@@ -1,0 +1,435 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink: #ffb8d0;
+  --pink-deep: #ff8fab;
+  --cream: #fff5f8;
+  --peach: #ffd4c8;
+  --brown: #6b4f4f;
+  --font: "ZCOOL KuaiLe", "PingFang SC", cursive, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: var(--font);
+  background: linear-gradient(160deg, #ffe8f0 0%, #fff0e8 40%, #e8f4ff 100%);
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.hearts::before,
+.hearts::after,
+.sparkles span {
+  position: fixed;
+  pointer-events: none;
+  animation: float-up linear infinite;
+}
+
+.hearts::before {
+  content: "♡ ♥ ♡ ♥ ♡";
+  top: 100%;
+  left: 10%;
+  font-size: 1.2rem;
+  color: rgba(255, 143, 171, 0.35);
+  animation-duration: 14s;
+  letter-spacing: 2rem;
+}
+
+.hearts::after {
+  content: "💗 ♡ 💕 ♡ 💗";
+  top: 100%;
+  left: 50%;
+  font-size: 1rem;
+  animation-duration: 18s;
+  animation-delay: -6s;
+  opacity: 0.4;
+}
+
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sparkles span {
+  font-size: 0.9rem;
+  opacity: 0.5;
+}
+
+.sparkles span:nth-child(1) { left: 8%; animation-duration: 12s; animation-delay: 0s; }
+.sparkles span:nth-child(2) { left: 25%; animation-duration: 15s; animation-delay: -3s; }
+.sparkles span:nth-child(3) { left: 45%; animation-duration: 11s; animation-delay: -7s; }
+.sparkles span:nth-child(4) { left: 70%; animation-duration: 16s; animation-delay: -2s; }
+.sparkles span:nth-child(5) { left: 88%; animation-duration: 13s; animation-delay: -9s; }
+
+@keyframes float-up {
+  to {
+    transform: translateY(-110vh) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+/* Card */
+.card {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+  background: var(--cream);
+  border-radius: 28px;
+  padding: 2rem 1.75rem 2.25rem;
+  text-align: center;
+  box-shadow:
+    0 8px 32px rgba(255, 143, 171, 0.25),
+    0 0 0 4px #fff,
+    0 0 0 8px rgba(255, 184, 208, 0.5);
+  animation: card-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+}
+
+.card.forgiven {
+  animation: wiggle 0.5s ease;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+/* Mascot bunny */
+.mascot {
+  position: relative;
+  width: 140px;
+  height: 150px;
+  margin: 0 auto 1.25rem;
+}
+
+.ear {
+  position: absolute;
+  top: 0;
+  width: 36px;
+  height: 72px;
+  background: #fff;
+  border: 3px solid var(--pink-deep);
+  border-radius: 50% 50% 45% 45%;
+}
+
+.ear-left {
+  left: 18px;
+  transform: rotate(-12deg);
+  animation: ear-wiggle 2s ease-in-out infinite;
+}
+
+.ear-right {
+  right: 18px;
+  transform: rotate(12deg);
+  animation: ear-wiggle 2s ease-in-out infinite 0.3s;
+}
+
+.ear::after {
+  content: "";
+  position: absolute;
+  inset: 12px 8px 20px;
+  background: var(--pink);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+@keyframes ear-wiggle {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+.ear-right {
+  animation-name: ear-wiggle-right;
+}
+
+@keyframes ear-wiggle-right {
+  0%, 100% { transform: rotate(12deg); }
+  50% { transform: rotate(18deg); }
+}
+
+.face {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 110px;
+  background: #fff;
+  border: 3px solid var(--brown);
+  border-radius: 50% 50% 48% 48%;
+  box-shadow: inset 0 -8px 0 rgba(255, 184, 208, 0.3);
+}
+
+.blush {
+  position: absolute;
+  top: 52px;
+  width: 22px;
+  height: 12px;
+  background: var(--pink);
+  border-radius: 50%;
+  opacity: 0.55;
+}
+
+.blush-left { left: 14px; }
+.blush-right { right: 14px; }
+
+.eyes {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.eye {
+  width: 14px;
+  height: 18px;
+  background: var(--brown);
+  border-radius: 50%;
+  transition: transform 0.3s, height 0.3s;
+}
+
+.mascot.sad .eye {
+  height: 6px;
+  border-radius: 4px;
+  transform: rotate(-8deg);
+}
+
+.mascot.sad .eye-right {
+  transform: rotate(8deg);
+}
+
+.mascot.happy .eye {
+  height: 8px;
+  width: 16px;
+  border-radius: 50% 50% 0 0;
+  background: transparent;
+  border: 3px solid var(--brown);
+  border-bottom: none;
+}
+
+.tear {
+  position: absolute;
+  top: 50px;
+  width: 8px;
+  height: 12px;
+  background: #a8d8ff;
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  opacity: 0;
+}
+
+.tear-left { left: 32px; }
+.tear-right { right: 32px; }
+
+.mascot.sad .tear {
+  opacity: 1;
+  animation: tear-drop 1.2s ease-in-out infinite;
+}
+
+.mascot.sad .tear-right {
+  animation-delay: 0.4s;
+}
+
+.mascot.happy .tear {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes tear-drop {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(8px); opacity: 0.3; }
+}
+
+.mouth {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 12px;
+  border: 3px solid var(--brown);
+  border-top: none;
+  border-radius: 0 0 50% 50%;
+  transition: all 0.35s;
+}
+
+.mascot.sad .mouth {
+  width: 20px;
+  height: 10px;
+  border: 3px solid var(--brown);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0;
+  bottom: 26px;
+}
+
+.mascot.happy .mouth {
+  width: 28px;
+  height: 14px;
+  border-radius: 0 0 50% 50%;
+  border-top: none;
+}
+
+.paw {
+  position: absolute;
+  bottom: -4px;
+  font-size: 1.1rem;
+  opacity: 0.7;
+  animation: paw-beg 1.5s ease-in-out infinite;
+}
+
+.paw-left { left: -8px; }
+.paw-right { right: -8px; animation-delay: 0.2s; }
+
+@keyframes paw-beg {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.mascot.happy .paw {
+  animation: paw-wave 0.4s ease infinite alternate;
+}
+
+@keyframes paw-wave {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(15deg); }
+}
+
+/* Text */
+.title {
+  font-size: 1.85rem;
+  color: var(--pink-deep);
+  margin-bottom: 0.75rem;
+  animation: title-bounce 2s ease infinite;
+}
+
+@keyframes title-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.message {
+  font-size: 1rem;
+  color: var(--brown);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.letter {
+  background: #fff;
+  border: 2px dashed var(--pink);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.letter p {
+  font-size: 0.95rem;
+  color: var(--brown);
+  margin-bottom: 0.35rem;
+}
+
+.letter p:last-child {
+  margin-bottom: 0;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font);
+  font-size: 1rem;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-yes {
+  background: linear-gradient(180deg, var(--pink) 0%, var(--pink-deep) 100%);
+  color: #fff;
+  box-shadow: 0 4px 0 #e86b8a;
+}
+
+.btn-yes:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #e86b8a;
+}
+
+.btn-no {
+  background: #fff;
+  color: var(--brown);
+  border: 2px solid var(--peach);
+}
+
+.hint {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--pink-deep);
+  opacity: 0.7;
+}
+
+.celebration {
+  margin-top: 1rem;
+  animation: celebrate-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes celebrate-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+.celebration-text {
+  font-size: 1.2rem;
+  color: var(--pink-deep);
+  margin-bottom: 0.5rem;
+}
+
+.hug {
+  font-size: 2rem;
+  letter-spacing: 0.25rem;
+  animation: hug-bounce 0.6s ease infinite alternate;
+}
+
+@keyframes hug-bounce {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.card.forgiven .letter,
+.card.forgiven .actions,
+.card.forgiven .hint {
+  display: none;
+}
